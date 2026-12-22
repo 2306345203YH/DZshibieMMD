@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>ARDZ Motion Studio</AssemblyName>
+    <RootNamespace>ARDZ.MotionStudio</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Platforms>x64</Platforms>
+    <DefaultItemExcludes>$(DefaultItemExcludes);Studio\node_modules\**</DefaultItemExcludes>
+    <Version>2.1.0</Version>
+    <ArxjValidator>..\..\..\ARXJ\Tools\ARCameraConverter\VmdValidator.cs</ArxjValidator>
+    <DefineConstants Condition="Exists('$(ArxjValidator)')">$(DefineConstants);ARXJ</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4314.35" />
+    <Compile Include="$(ArxjValidator)" Condition="Exists('$(ArxjValidator)')" Link="ARXJ\VmdValidator.cs"/>
+    <Using Include="System.IO"/>
+    <EmbeddedResource Include="Studio\shell.html;Studio\studio.css;Studio\studio.js;Studio\icons.svg" LogicalName="viewer/%(Filename)%(Extension)"/>
+    <EmbeddedResource Include="..\Viewer\dist\**\*" LogicalName="viewer/%(RecursiveDir)%(Filename)%(Extension)"/>
+  </ItemGroup>
+
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <PublishSingleFile>true</PublishSingleFile>
+    <SelfContained>true</SelfContained>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+  </PropertyGroup>
+</Project>

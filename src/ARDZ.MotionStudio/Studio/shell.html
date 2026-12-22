@@ -1,0 +1,98 @@
+<header>
+  <strong><i data-i="activity"></i>ARDZ <span>Motion Studio</span></strong>
+  <nav>
+    <button id="example" data-i="clapperboard" popovertarget="dances" hidden>舞蹈示例<i data-i="chevron-down"></i></button>
+    <div id="dances" popover></div>
+    <button id="open" data-i="file-up">打开任务</button>
+    <button id="folder" data-i="folder-open">输出目录</button>
+    <button id="export" class="primary" data-i="download" popovertarget="formats">导出动作</button>
+  </nav>
+  <div id="formats" popover>
+    <button data-format="vmd" data-i="activity">MMD 动作 <b>VMD</b></button>
+    <button data-format="vpd" data-i="person-standing">MMD 姿势 <b>VPD</b></button>
+    <button data-format="package" data-i="box">ARXJ 动作包 <b>ZIP</b></button>
+  </div>
+</header>
+<main>
+ <section class="work">
+  <div class="preview">
+   <div class="row tabs">
+    <h2>动作预览</h2>
+    <nav id="views">
+     <button data-view="raw">原始画面</button><button data-view="overlay">识别叠加</button><button data-view="model">模型</button><button data-view="both" class="selected" data-i="panels-top-left">同步对照</button>
+    </nav>
+   </div>
+   <div id="panes">
+    <div id="reference" class="pane">
+     <video id="video" playsinline preload="auto" hidden></video><img id="still" hidden>
+     <div id="empty" class="placeholder" data-i="film">选择图片或视频</div>
+     <div class="badge" id="sourceBadge">原始画面</div>
+     <div class="tools">
+      <button id="bones" data-i="person-standing" title="显示或隐藏识别骨架">骨架</button>
+      <button id="fit" data-i="expand" title="切换完整画面与居中填充"></button>
+     </div>
+    </div>
+    <div id="viewport" class="pane">
+     <div class="placeholder" id="modelEmpty" data-i="box">选择目标模型</div>
+     <div id="modelBadge" class="badge">模型预览</div>
+     <div class="tools">
+      <button id="rest" title="切换初始姿势与动作" data-i="scan-line">初始姿势</button>
+      <button id="home" title="恢复正面视角和缩放" data-i="rotate-ccw"></button>
+     </div>
+     <div class="hint" data-i="mouse-pointer-2">拖动旋转 · 滚轮缩放</div>
+    </div>
+   </div>
+  </div>
+  <div class="timeline">
+   <div class="row controls">
+    <nav>
+     <button id="back" data-i="step-back" title="上一帧  ←"></button>
+     <button id="play" class="primary" data-i="play" title="播放或暂停  空格"></button>
+     <button id="next" data-i="step-forward" title="下一帧  →"></button>
+    </nav>
+    <span id="time">00:00.00</span><span id="total"></span>
+    <div id="frame"></div>
+    <select id="speed" title="播放速度"><option>0.25×</option><option>0.5×</option><option selected>1×</option><option>1.5×</option><option>2×</option></select>
+    <button id="loop" data-i="repeat" title="循环播放"></button>
+    <button id="volume" data-i="volume-2" title="静音或开启声音"></button>
+   </div>
+   <div class="scrub"><input id="seek" type="range" min="0" max="1" step="any" value="0" aria-label="播放位置"></div>
+   <div id="marks"></div>
+  </div>
+ </section>
+ <aside>
+  <section>
+    <h2>导入素材</h2>
+    <label for="model">目标模型 <small>PMX / PMD / VRM / GLB</small></label>
+    <button id="model" class="file" data-i="box"><span>选择模型文件</span><i data-i="folder-open"></i></button>
+    <label for="source">动作来源 <small>图片 / 视频</small></label>
+    <button id="source" class="file" data-i="film"><span>选择图片或视频</span><i data-i="folder-open"></i></button>
+    <button id="camera" data-i="camera">打开摄像头并录制</button>
+  </section>
+  <section>
+    <h2>动作设置</h2>
+    <label for="smooth">动作平滑 <output></output></label>
+    <input id="smooth" type="range" min="0" max="4" value="1" step="1">
+    <label for="scale">位移幅度 <output></output></label>
+    <input id="scale" type="range" min="0" max="2" value="1" step=".05">
+    <label for="yaw">身体朝向 <output></output></label>
+    <input id="yaw" type="range" min="-180" max="180" value="0" step="5">
+    <div class="row toggles">
+     <label><input id="lock" type="checkbox" checked>脚底锁定</label>
+     <label><input id="mirror" type="checkbox">水平镜像</label>
+    </div>
+    <label title="录制时向本机 Unity 项目发送姿态"><input id="unity" type="checkbox">录制时同步到 Unity</label>
+  </section>
+  <section id="summary" hidden>
+   <h2>识别结果</h2>
+   <div class="metrics"><div><b id="count"></b>识别帧数</div><div><b id="score"></b>平均置信度</div><div><b id="tracks"></b>绑定轨道</div></div>
+   <div id="diagnosis"></div>
+  </section>
+  <div id="action">
+   <div id="status" role="status">正在载入工作区</div>
+   <div id="progress" hidden><div></div></div>
+   <button class="primary" id="run" data-i="scan-line" disabled>识别动作</button>
+  </div>
+ </aside>
+</main>
+<div id="notice" role="alert" hidden><span></span><button data-i="x" title="关闭提示"></button></div>

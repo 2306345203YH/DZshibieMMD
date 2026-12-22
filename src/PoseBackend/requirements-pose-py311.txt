@@ -1,0 +1,12 @@
+mediapipe==0.10.21
+numpy==1.26.4
+opencv-contrib-python==4.11.0.86
+pillow==12.3.0
+protobuf==4.25.9
+matplotlib==3.9.4
+jax==0.7.1
+jaxlib==0.7.1
+scipy==1.17.1
+sentencepiece==0.2.2
+ml-dtypes==0.5.4
+opt-einsum==3.4.0
